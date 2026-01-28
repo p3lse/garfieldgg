@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fluix — Esports Manager & Operations</title>
+  <meta name="description" content="Fluix — Esports manager with 4 years experience. Discord: fluixfnbr. Experience across multiple organisations." />
+  <style>
+    :root{
+      --bg:#050510;
+      --bg-2:#0a0a18;
+      --card:#0f1724;
+      --muted:#94a3b8;
+      --text:#f8fafc;
+      --accent1:#a855ff;
+      --accent2:#22d3ee;
+      --accent3:#f97316;
+      --glass: rgba(255,255,255,0.03);
+      --border: rgba(148,163,184,0.18);
+      --radius:18px;
+      --shadow: 0 18px 45px rgba(2,6,23,0.6);
+      --nav-height:72px;
+    }
+
+    /* Light theme variables */
+    :root.light {
+      --bg: #f6f7fb;
+      --bg-2: #eef2ff;
+      --card: #ffffff;
+      --muted: #475569;
+      --text: #0b1220;
+      --glass: rgba(11,18,32,0.03);
+      --border: rgba(11,18,32,0.06);
+      --shadow: 0 12px 30px rgba(11,18,32,0.06);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(circle at 10% 10%, rgba(168,85,255,0.06), transparent 10%), linear-gradient(180deg,var(--bg) 0%, var(--bg-2) 100%);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      scroll-behavior:smooth;
+    }
+
+    a{color:inherit;text-decoration:none}
+    main{max-width:1150px;margin:0 auto;padding:28px 20px 80px}
+
+    /* NAV */
+    header{
+      position:sticky;top:0;z-index:60;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(2,6,23,0.7), rgba(2,6,23,0.45));
+      border-bottom:1px solid var(--border);
+    }
+    .nav-inner{max-width:1150px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;justify-content:space-between}
+    .brand{
+      display:flex;align-items:center;gap:12px;
+    }
+    .logo{
+      width:40px;height:40px;border-radius:10px;
+      background:linear-gradient(135deg,var(--accent3),var(--accent1),var(--accent2));
+      box-shadow: 0 6px 30px rgba(168,85,255,0.12);
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:#071026;
+    }
+    .brand-title{display:flex;flex-direction:column;line-height:1}
+    .brand-title .main{font-size:13px;text-transform:uppercase;letter-spacing:0.12em;color:var(--muted)}
+    .brand-title .sub{font-size:13px;font-weight:600}
+
+    nav.nav-links{display:flex;gap:18px;align-items:center}
+    .nav-link{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:0.12em;padding:8px 6px;border-radius:8px;cursor:pointer;position:relative}
+    .nav-link.active{color:var(--accent1)}
+    .nav-cta{display:flex;gap:12px;align-items:center}
+    .btn{
+      display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;border:1px solid var(--border);background:var(--glass);cursor:pointer;font-weight:600;
+    }
+    .btn.primary{background:linear-gradient(90deg,var(--accent3),var(--accent1));color:#071026;border:none;box-shadow:0 10px 30px rgba(168,85,255,0.12)}
+    .btn.ghost{background:transparent;color:var(--muted)}
+
+    /* HERO */
+    .hero{margin-top:36px;display:grid;grid-template-columns:1.7fr 1.3fr;gap:36px;align-items:start}
+    .hero-left{}
+    .kicker{display:flex;align-items:center;gap:10px;color:var(--muted);text-transform:uppercase;font-size:12px;letter-spacing:0.14em}
+    .kicker .dot{width:8px;height:8px;border-radius:999px;background:#22c55e;box-shadow:0 0 12px rgba(34,197,94,0.12)}
+    .title{font-size:40px;font-weight:800;line-height:1.02;margin-top:12px}
+    .title span{background:linear-gradient(90deg,var(--accent3),var(--accent1),var(--accent2));-webkit-background-clip:text;color:transparent}
+    .subtitle{margin-top:14px;color:var(--muted);max-width:640px}
+    .tags{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+    .tag{padding:8px 12px;border-radius:999px;border:1px solid var(--border);font-size:12px;color:var(--muted);background:transparent}
+
+    .hero-actions{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+    .meta{display:flex;gap:14px;margin-top:18px;color:var(--muted);font-size:13px;flex-wrap:wrap}
+
+    .hero-card{
+      padding:18px;border-radius:20px;border:1px solid var(--border);background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      box-shadow:var(--shadow);
+    }
+    .hero-card .status{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg, rgba(34,197,94,0.12), transparent);color:#bbf7d0;border:1px solid rgba(34,197,94,0.12);font-weight:600}
+
+    /* SECTIONS */
+    section{margin-top:44px}
+    .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+    .section-title{font-size:13px;text-transform:uppercase;letter-spacing:0.16em;color:var(--muted)}
+    .section-sub{font-size:13px;color:var(--muted)}
+
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px}
+    .card{padding:16px;border-radius:16px;border:1px solid var(--border);background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);box-shadow:var(--shadow)}
+    .card h3{margin-bottom:8px}
+    .list{list-style:none;padding-left:0;margin-top:8px}
+    .list li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed rgba(255,255,255,0.02)}
+    .list li:last-child{border-bottom:none}
+    .bullet{width:8px;height:8px;border-radius:999px;background:var(--muted);margin-top:6px;flex-shrink:0}
+
+    .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .pill{padding:8px 12px;border-radius:999px;border:1px solid var(--border);font-size:12px;color:var(--muted)}
+
+    /* Contact card */
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+    .contact-row{display:flex;flex-direction:column;gap:8px}
+    .contact-label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:0.12em}
+    .contact-value{font-weight:700}
+
+    /* Footer */
+    footer{max-width:1150px;margin:40px auto 80px;padding:0 20px;color:var(--muted);font-size:13px}
+
+    /* small screens */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .two-col{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+      .nav-links{display:none}
+    }
+
+    /* utility */
+    .muted{color:var(--muted)}
+    .center{display:flex;align-items:center;justify-content:center}
+    .hidden{display:none}
+    .copy-feedback{font-size:12px;color:var(--accent2);margin-left:8px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner" role="navigation" aria-label="Main navigation">
+      <div class="brand" aria-hidden="false">
+        <div class="logo" aria-hidden="true">F</div>
+        <div class="brand-title">
+          <div class="main">FLUIX • ESPORTS MANAGEMENT</div>
+          <div class="sub">Esports manager and operations</div>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:12px">
+        <nav class="nav-links" aria-label="Sections">
+          <div class="nav-link active" data-target="about" role="button" tabindex="0">About</div>
+          <div class="nav-link" data-target="experience" role="button" tabindex="0">Experience</div>
+          <div class="nav-link" data-target="skills" role="button" tabindex="0">Skills</div>
+          <div class="nav-link" data-target="contact" role="button" tabindex="0">Contact</div>
+        </nav>
+
+        <div class="nav-cta">
+          <button class="btn ghost" id="themeToggle" aria-pressed="false" title="Toggle theme">Toggle theme</button>
+          <button class="btn primary" id="contactQuick" title="Copy Discord">Copy Discord</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- About -->
+    <section id="about" aria-labelledby="aboutTitle">
+      <div class="hero" role="region" aria-label="Hero">
+        <div class="hero-left">
+          <div class="kicker"><span class="dot" aria-hidden="true"></span> Esports operations and community leadership</div>
+          <h1 class="title" id="aboutTitle">Experienced Esports manager with <span>structure and consistency</span></h1>
+          <p class="subtitle">
+            Experienced Esports manager with a little over 4 years experience, managing, moderating, helping, and creating esports teams.
+            Helped over 20 teams, ranging from 300 to 19,000 members. I stand to be professional at all times, and will always do all tasks given to me.
+          </p>
+
+          <div class="tags" aria-hidden="false">
+            <div class="tag">Age 15</div>
+            <div class="tag">Experience 4 Years</div>
+            <div class="tag">Discord fluixfnbr</div>
+          </div>
+
+          <div class="hero-actions">
+            <button class="btn primary" data-target="experience">View experience</button>
+            <button class="btn" data-target="contact">Contact</button>
+          </div>
+
+          <div class="meta">
+            <div class="muted">Proven across multiple organisations</div>
+            <div class="muted">Professional approach to staff and community</div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Profile card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-size:15px;font-weight:700">Fluix</div>
+              <div class="muted" style="font-size:13px">Esports manager & operations</div>
+            </div>
+            <div class="status" aria-hidden="true">Open to serious offers</div>
+          </div>
+
+          <p class="muted" style="margin-top:12px">
+            Young but experienced esports operator with leadership, operations, and community management roles across multiple organisations.
+          </p>
+
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px">
+            <div class="pill">Organisations: 20+</div>
+            <div class="pill">Focus: Structure & retention</div>
+            <div class="pill">Languages: EN</div>
+            <div class="pill">Availability: Serious offers</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" aria-labelledby="expTitle">
+      <div class="section-head">
+        <div>
+          <div class="section-title">Experience</div>
+          <div id="expTitle" class="section-sub">Roles across established and growing esports communities</div>
+        </div>
+      </div>
+
+      <div class="two-col" role="list">
+        <div class="card" role="listitem" aria-label="Left experience column">
+          <h3>Major roles</h3>
+          <ul class="list" aria-hidden="false">
+            <li><span class="bullet" aria-hidden="true"></span><div><strong>Sarrow</strong> — 15k members — Coordinator</div></li>
+            <li><span class="bullet" aria-hidden="true"></span><div><strong>2AM</strong> — 19k members — Operations</div></li>
+            <li><span class="bullet" aria-hidden="true"></span><div><strong>Synex</strong> — 1k members — COO</div></li>
+            <li><span class="bullet" aria-hidden="true"></span><div><strong>Value</strong> — 500 members — General 4 (Shutdown)</div></li>
+            <li><span class="bullet" aria-hidden="true"></span><div><strong>Season</strong> — 900 members — Ownership of Team (Shutdown)</div></li>
+          </ul>
+        </div>
+
+        <div class="card" role="listitem" aria-label="Right experience column">
+          <h3>Other roles and offers</h3>
+          <ul class="list">
+            <li><span class="bullet" aria-hidden="true"></span><div><strong>HEVO</strong> — 3k members — Offered CEO</div></li>
+            <li><span class="bullet" aria-hidden="true"></span><div><strong>Revil</strong> — 350 members — Offered Creator</div></li>
+            <li><span class="bullet" aria-hidden="true"></span><div><strong>Spirit</strong> — 210 members — Co Owner (Community)</div></li>
+            <li><span class="bullet" aria-hidden="true"></span><div><strong>Lethal</strong> — 1k members — Offered Operations (Pro Team)</div></li>
+            <li><span class="bullet" aria-hidden="true"></span><div><strong>Retrac</strong> — 340,000 members — Manager (OG Fortnite Discord)</div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" aria-labelledby="skillsTitle">
+      <div class="section-head">
+        <div>
+          <div class="section-title">Key Skills</div>
+          <div id="skillsTitle" class="section-sub">Practical, organisation ready skills</div>
+        </div>
+      </div>
+
+      <div class="two-col" style="margin-top:14px">
+        <div class="card">
+          <h3>Core capabilities</h3>
+          <div class="pills" aria-hidden="false">
+            <div class="pill">Esports Organization Leadership</div>
+            <div class="pill">Operations & Management</div>
+            <div class="pill">Community Scaling & Retention</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Management strengths</h3>
+          <div class="pills">
+            <div class="pill">Staff & Executive Oversight</div>
+            <div class="pill">Strategic Planning</div>
+            <div class="pill">Competitive Team Structure</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" aria-labelledby="contactTitle">
+      <div class="section-head">
+        <div>
+          <div class="section-title">Contact</div>
+          <div id="contactTitle" class="section-sub">Serious, structured opportunities only</div>
+        </div>
+      </div>
+
+      <div class="contact-grid" role="region" aria-label="Contact">
+        <div class="card contact-row">
+          <div>
+            <div class="contact-label">Discord</div>
+            <div class="contact-value" id="discordValue">fluixfnbr</div>
+          </div>
+
+          <div>
+            <div class="contact-label">Availability</div>
+            <div class="contact-value">Open to serious offers</div>
+          </div>
+
+          <div>
+            <div class="contact-label">Location</div>
+            <div class="contact-value">Australia</div>
+          </div>
+
+          <div style="margin-top:8px;display:flex;gap:8px;align-items:center">
+            <button class="btn" id="copyDiscord">Copy Discord</button>
+            <button class="btn" id="openDiscord" title="Open Discord (copy only)">Copy and ready</button>
+            <div id="copyFeedback" class="copy-feedback hidden" aria-live="polite">Copied!</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Fit and expectations</h3>
+          <p class="muted" style="margin-top:8px">Ideal environments are those that prioritise long term growth, clear staff structure, and professional standards.</p>
+
+          <ul class="list" style="margin-top:12px">
+            <li><span class="bullet" aria-hidden="true"></span><div>Prioritise long term growth over short term hype</div></li>
+            <li><span class="bullet" aria-hidden="true"></span><div>Maintain clear staff structures and communication</div></li>
+            <li><span class="bullet" aria-hidden="true"></span><div>Value reliability, professionalism, and consistent standards</div></li>
+          </ul>
+
+          <div class="pills" style="margin-top:12px">
+            <div class="pill">Serious offers only</div>
+            <div class="pill">Structured environments</div>
+            <div class="pill">Professional standards</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div style="max-width:1150px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:13px">
+      © <span id="year"></span> Fluix — Esports Manager and Operations
+    </div>
+  </footer>
+
+  <script>
+    // Basic helpers
+    const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+    const sections = ['about','experience','skills','contact'];
+
+    // Smooth scroll and keyboard support
+    function scrollToSection(id){
+      const el = document.getElementById(id);
+      if(!el) return;
+      const top = el.getBoundingClientRect().top + window.scrollY - 72;
+      window.scrollTo({top, behavior:'smooth'});
+    }
+
+    document.querySelectorAll('[data-target]').forEach(btn=>{
+      btn.addEventListener('click', ()=> scrollToSection(btn.dataset.target));
+      btn.addEventListener('keydown', (e)=> { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); scrollToSection(btn.dataset.target); }});
+    });
+
+    // Nav active on scroll
+    function updateActiveNav(){
+      const offset = window.scrollY + 120;
+      let current = sections[0];
+      for(const id of sections){
+        const el = document.getElementById(id);
+        if(!el) continue;
+        if(offset >= el.offsetTop) current = id;
+      }
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.dataset.target === current);
+      });
+    }
+    window.addEventListener('scroll', updateActiveNav);
+    window.addEventListener('load', updateActiveNav);
+    window.addEventListener('resize', updateActiveNav);
+
+    // Theme toggle with persistence
+    const themeToggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem('site-theme');
+    if(savedTheme === 'light') root.classList.add('light');
+
+    function setThemeLight(isLight){
+      if(isLight) root.classList.add('light');
+      else root.classList.remove('light');
+      localStorage.setItem('site-theme', isLight ? 'light' : 'dark');
+      themeToggle.setAttribute('aria-pressed', isLight ? 'true' : 'false');
+      themeToggle.textContent = isLight ? 'Light' : 'Dark';
+    }
+    setThemeLight(root.classList.contains('light'));
+
+    themeToggle.addEventListener('click', ()=>{
+      setThemeLight(!root.classList.contains('light'));
+    });
+
+    // Copy Discord quick actions
+    const discordValue = document.getElementById('discordValue').textContent.trim();
+    const copyBtn = document.getElementById('copyDiscord');
+    const openBtn = document.getElementById('openDiscord');
+    const contactQuick = document.getElementById('contactQuick');
+    const copyFeedback = document.getElementById('copyFeedback');
+
+    async function copyText(text){
+      try{
+        await navigator.clipboard.writeText(text);
+        showCopyFeedback();
+      } catch(e){
+        // fallback
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showCopyFeedback(); } catch(err) { alert('Copy failed, please copy manually: ' + text); }
+        ta.remove();
+      }
+    }
+
+    function showCopyFeedback(){
+      copyFeedback.classList.remove('hidden');
+      copyFeedback.textContent = 'Copied to clipboard';
+      setTimeout(()=> copyFeedback.classList.add('hidden'), 1800);
+    }
+
+    copyBtn.addEventListener('click', ()=> copyText(discordValue));
+    openBtn.addEventListener('click', ()=> copyText(discordValue));
+    contactQuick.addEventListener('click', ()=> copyText(discordValue));
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Accessibility improvements: focus outline for keyboard users
+    (function(){
+      function handleFirstTab(e){
+        if(e.key === 'Tab'){
+          document.body.classList.add('show-focus');
+          window.removeEventListener('keydown', handleFirstTab);
+        }
+      }
+      window.addEventListener('keydown', handleFirstTab);
+    })();
+
+    // Minor bug fixes and defensive checks
+    // Ensure nav links exist and have dataset.target
+    navLinks.forEach(link=>{
+      if(!link.dataset.target){
+        link.addEventListener('click', ()=> {});
+      }
+    });
+
+    // Ensure smooth scroll works on older browsers gracefully
+    if('scrollBehavior' in document.documentElement.style === false){
+      // no-op fallback; smooth behavior not supported
+    }
+  </script>
+</body>
+</html>
